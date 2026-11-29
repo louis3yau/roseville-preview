@@ -15,8 +15,16 @@
       "reason": "A short classic that invites thoughtful conversation about mortality, faith and the things we value most.",
       "access": [
         {
-          "label": "Read online — Project Gutenberg",
-          "url": "https://www.gutenberg.org/ebooks/79990"
+          "label": "Read online — University of Minnesota",
+          "url": "https://open.lib.umn.edu/ivanilich/part/english-translation-of-the-death-of-ivan-ilich/"
+        },
+        {
+          "label": "Free ebook — Global Grey (Maude translation)",
+          "url": "https://www.globalgreyebooks.com/death-of-ivan-ilych-ebook.html"
+        },
+        {
+          "label": "Audiobook — LibriVox",
+          "url": "https://librivox.org/the-death-of-ivan-ilyitch-by-leo-tolstoy/"
         },
         {
           "label": "Penguin Australia — paperback",
@@ -118,8 +126,16 @@
       ],
       "access": [
         {
-          "label": "Read online — Project Gutenberg",
-          "url": "https://www.gutenberg.org/ebooks/1128"
+          "label": "Read online — Folger Shakespeare Library",
+          "url": "https://www.folger.edu/explore/shakespeares-works/king-lear/read/"
+        },
+        {
+          "label": "Free ebook — Standard Ebooks",
+          "url": "https://standardebooks.org/ebooks/william-shakespeare/king-lear"
+        },
+        {
+          "label": "Read online — MIT Shakespeare",
+          "url": "https://shakespeare.mit.edu/lear/full.html"
         },
         {
           "label": "Search Ku-ring-gai Library",
@@ -137,7 +153,8 @@
         {
           "title": "Hamlet — William Shakespeare"
         }
-      ]
+      ],
+      "spine_author": "Shakespeare"
     },
     {
       "id": "RBC0003",
