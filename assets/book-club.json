@@ -43,6 +43,10 @@
         {
           "name": "Jacques",
           "quote": "I found it at the library."
+        },
+        {
+          "name": "Daniel",
+          "quote": "The book went somewhere I did not expect it to go but secretly hoped it would"
         }
       ],
       "completed": "",
