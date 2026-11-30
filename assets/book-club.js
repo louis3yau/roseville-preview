@@ -1,4 +1,12 @@
-(()=>{'use strict';const $=s=>document.querySelector(s),stage=$('#stage'),dialog=$('#reader'),controls=$('#controls');let books=[],book,origin,mode='front',records=new Map(),formOpen=false;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const mark=()=>'<img class="mark" src="../assets/church-footer-logo.png" alt="">';const today=()=>new Intl.DateTimeFormat('en-AU',{day:'2-digit',month:'short',year:'2-digit',timeZone:'Australia/Sydney'}).format(new Date()).toUpperCase();const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};const fit=(el,max,min=5)=>{if(!el)return;let size=max;const child=el.firstElementChild||el;el.style.fontSize=size+'px';while(size>min&&(child.scrollWidth>el.clientWidth-4||child.scrollHeight>el.clientHeight-3)){size-=.5;el.style.fontSize=size+'px'}};function fitAll(){
+(()=>{'use strict';const $=s=>document.querySelector(s),stage=$('#stage'),dialog=$('#reader'),controls=$('#controls');let books=[],book,origin,mode='front',records=new Map(),formOpen=false;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const mark=()=>'<img class="mark" src="../assets/church-footer-logo.png" alt="">';const today=()=>new Intl.DateTimeFormat('en-AU',{day:'2-digit',month:'short',year:'2-digit',timeZone:'Australia/Sydney'}).format(new Date()).toUpperCase();const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};const fit=(el,max,min=5)=>{if(!el)return;let size=max;const child=el.firstElementChild||el;el.style.fontSize=size+'px';while(size>min&&(child.scrollWidth>el.clientWidth-4||child.scrollHeight>el.clientHeight-3)){size-=.5;el.style.fontSize=size+'px'}};function fitBack(){
+ const copy=stage.querySelector(':scope > .back .backcopy');if(!copy||!copy.clientHeight)return;
+ copy.style.fontSize='';const max=parseFloat(getComputedStyle(copy).fontSize)||14;
+ let size=max;copy.style.fontSize=size+'px';
+ while(copy.scrollHeight>copy.clientHeight&&size>6){size=Math.max(6,size-.25);copy.style.fontSize=size+'px'}
+ copy.scrollTop=0;
+}
+function fitAll(){
+ fitBack();
  const face=stage.querySelector(':scope > .front');if(!face)return;
  const family='Arial';const W=face.clientWidth;
  function width(s,n,weight,tracking){measure.font=weight+' '+n+'px '+family;return measure.measureText(s).width+Math.max(0,s.length-1)*n*tracking}
