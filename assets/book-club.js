@@ -379,22 +379,23 @@ function revealBookworm(b){
   for(const q of booksNow()){
    if(q.displayRest||q.drag||Math.hypot(q.vx,q.vy)>=45||Math.abs(q.spin)>=.65){passedObstacles.delete(q);continue}
    const e=extent(q);if(e.b<floor-radius*2||e.t>=floor-radius){passedObstacles.delete(q);continue}
-   // Only low, fallen books with a reachable exterior edge can be climbed.
-   // A standing book, even if nudged out of its display pose, is passed on
-   // the shelf instead of treating its entire front face as a ramp.
-   const rise=floor-(e.t-radius),upright=Math.abs(Math.cos(q.angle))>.72;
-   if(upright||rise>len*.72){passedObstacles.set(q,{x:q.x,y:q.y,angle:q.angle,facing,ignore:true});continue}
+   // Judge the accessible near edge, not the highest corner of a tilted book.
+   // A shallow tilted book can be climbed even if its far end is much higher.
+   const poly=corners(q),entryX=facing<0?e.r:e.l,inside=entryX+facing*Math.min(radius*2,(e.r-e.l)*.15);
+   const nearTop=verticalSpan(poly,inside).top,entryRise=floor-(nearTop-radius);
+   const upright=Math.abs(Math.cos(q.angle))>.90;
+   if(upright||!Number.isFinite(nearTop)||entryRise>len*.95){passedObstacles.set(q,{x:q.x,y:q.y,angle:q.angle,facing,ignore:true});continue}
    const previous=passedObstacles.get(q),entry=facing<0?e.r:e.l,exit=facing<0?e.l:e.r;
    // Reassess only if a book has actually been displaced or direction changes.
    const moved=!previous||previous.facing!==facing||Math.abs(previous.x-q.x)>radius*2||Math.abs(previous.y-q.y)>radius*2||Math.abs(previous.angle-q.angle)>.2;
    let state=previous;
-   if(moved){state={x:q.x,y:q.y,angle:q.angle,facing,ignore:(hx-entry)*facing>=-radius*.5};passedObstacles.set(q,state)}
+   if(moved){state={x:q.x,y:q.y,angle:q.angle,facing,ignore:(hx-entry)*facing>radius*.35};passedObstacles.set(q,state)}
    // Once the head has passed an ignored object's far edge, the body
    // continues on the original floor path; never lift it onto that book.
    if(state.ignore)continue;
-   obstacles.push({poly:corners(q),e});
+   obstacles.push({poly,e});
   }
-  const pad=Math.max(radius*2.5,5);
+  const pad=Math.max(radius*3.5,7);
   return x=>{let y=floor;for(const {poly,e} of obstacles){
    const sx=Math.max(e.l+.001,Math.min(e.r-.001,x)),d=Math.abs(x-sx);
    if(d>pad*2)continue;
@@ -420,7 +421,7 @@ function revealBookworm(b){
   while(advance>.001){
    const step=Math.min(.4,advance),x=state.x,y=state.y;
    // Always move forward, even on steep slopes; no vertical jumps or backtracking.
-   const slope=clamp((height(x+facing*1.2)-y)/1.2,-1.65,1.65);
+   const slope=clamp((height(x+facing*1.2)-y)/1.2,-2.5,2.5);
    const dx=step/Math.sqrt(1+slope*slope),nx=x+facing*dx;
    const ny=y+clamp(height(nx)-y,-step*Math.abs(slope)/Math.sqrt(1+slope*slope),step*Math.abs(slope)/Math.sqrt(1+slope*slope));
    state.x=nx;state.y=ny;state.trail.push([nx,ny]);advance-=step;
@@ -505,7 +506,7 @@ function revealBookworm(b){
 
    if(!grounded)grounded={x:firstContact?firstContact.x+dir*len*.68:a[0]+dir*len*1.30,time:4.95};
    if(forceExit){forceExit=false;if(leave===null){const x=lastHead===null?grounded.x:lastHead;rest={x,time:t};leave=t;escapeDir=lastFacing;escapeX=routeState?.nominal??x}}
-   const book=nearest(),edge=book?(dir<0?book.x+book.w/2:book.x-book.w/2):grounded.x+dir*len;
+   const book=booksNow().filter(q=>q.displayRest&&(q.x-grounded.x)*dir>=0).reduce((best,q)=>!best||Math.abs(q.x-grounded.x)<Math.abs(best.x-grounded.x)?q:best,null),edge=book?(dir<0?book.x+book.w/2:book.x-book.w/2):grounded.x+dir*len*2.5;
    const goal=dir<0?Math.min(grounded.x,edge+radius*2):Math.max(grounded.x,edge-radius*2);
    let head=grounded.x+dir*travel(t-grounded.time);
    if(!rest&&(dir<0?(lastHead??head)<=goal:(lastHead??head)>=goal))rest={x:goal,time:t};
