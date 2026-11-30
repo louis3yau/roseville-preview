@@ -15,23 +15,15 @@
       "reason": "It was a ChatGPT suggestion when I asked it for something short and with great emotional depth and psychological impact.",
       "access": [
         {
-          "label": "Read online — University of Minnesota",
+          "label": "Read online — Maude translation",
           "url": "https://open.lib.umn.edu/ivanilich/part/english-translation-of-the-death-of-ivan-ilich/"
-        },
-        {
-          "label": "Free ebook — Global Grey (Maude translation)",
-          "url": "https://www.globalgreyebooks.com/death-of-ivan-ilych-ebook.html"
         },
         {
           "label": "Audiobook — LibriVox",
           "url": "https://librivox.org/the-death-of-ivan-ilyitch-by-leo-tolstoy/"
         },
         {
-          "label": "Penguin Australia — paperback",
-          "url": "https://www.penguin.com.au/books/the-death-of-ivan-ilyich-9780241251768"
-        },
-        {
-          "label": "Search Ku-ring-gai Library",
+          "label": "Ku-ring-gai Library",
           "url": "https://krg.spydus.com/cgi-bin/spydus.exe/ENQ/WPAC/BIBENQ?ENTRY=The%20Death%20of%20Ivan%20Ilyich&ENTRY_NAME=TI&ENTRY_TYPE=K"
         }
       ],
@@ -145,19 +137,11 @@
       ],
       "access": [
         {
-          "label": "Read online — Folger Shakespeare Library",
+          "label": "Read online — Folger",
           "url": "https://www.folger.edu/explore/shakespeares-works/king-lear/read/"
         },
         {
-          "label": "Free ebook — Standard Ebooks",
-          "url": "https://standardebooks.org/ebooks/william-shakespeare/king-lear"
-        },
-        {
-          "label": "Read online — MIT Shakespeare",
-          "url": "https://shakespeare.mit.edu/lear/full.html"
-        },
-        {
-          "label": "Search Ku-ring-gai Library",
+          "label": "Ku-ring-gai Library",
           "url": "https://krg.spydus.com/cgi-bin/spydus.exe/ENQ/WPAC/BIBENQ?ENTRY=King%20Lear&ENTRY_NAME=TI&ENTRY_TYPE=K"
         }
       ],
